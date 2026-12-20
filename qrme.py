@@ -40,7 +40,7 @@ def wake_screen():
 
 
 def close():
-    subprocess.run(["pkill", "-f", f"--user-data-dir={PROFILE}"], capture_output=True)
+    subprocess.run(["pkill", "-f", "--", f"--user-data-dir={PROFILE}"], capture_output=True)
 
 
 def show(url, title="", minutes=10, unlock=False):
