@@ -6,9 +6,15 @@ A [Claude Code](https://claude.com/claude-code) skill. Say **"QR me"** and Claud
 - `serve.py FOLDER --port 8765`: serves a page on your home Wi-Fi. A page can POST answers back to `/answers`, and Claude gets them, so you can answer Claude's questions by tapping on your phone.
 - `qrme.py close` takes it down. `qrme.py svg URL out.svg` writes just the QR.
 
-## Requirements
+## Platforms
 
-Linux (KDE/GNOME, uses `loginctl` and the freedesktop ScreenSaver D-Bus API) and Google Chrome.
+| | Linux | macOS | Windows |
+|---|---|---|---|
+| Status | tested daily (KDE Plasma) | supported | best effort, untested |
+| Wake + keep awake | `kscreen-doctor`, ScreenSaver D-Bus | `caffeinate` | `SetThreadExecutionState` |
+| `--unlock` | `loginctl unlock-session` | not possible (OS security) | not possible (OS security) |
+
+Needs Chrome, Chromium, Edge or Brave for the full-screen window. Without one, the QR opens in your default browser instead.
 
 ## Install
 
